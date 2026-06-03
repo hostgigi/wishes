@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Chúc Mừng - Chị Diệp</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe4e8, #ffc1d4);
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+        }
+
+        .card-container {
+            width: 620px;
+            height: 420px;
+            perspective: 1500px;
+            position: relative;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.open {
+            transform: rotateY(-160deg);
+        }
+
+        .card-front, .card-inside {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff9ec1, #ff6b9d);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: inset 0 0 60px rgba(255,255,255,0.4);
+        }
+
+        .card-inside {
+            background: #fff0f5;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-shadow: inset 0 0 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            margin: 15px 0;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .message {
+            font-size: 22px;
+            line-height: 1.6;
+            text-align: center;
+            color: #d6336c;
+            max-width: 90%;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 20px;
+            right: -25px;
+            background: #ff4d94;
+            color: white;
+            padding: 8px 50px;
+            transform: rotate(45deg);
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 28px;
+            color: #ff4d94;
+        }
+
+        .open-btn {
+            margin-top: 30px;
+            padding: 12px 35px;
+            background: white;
+            color: #ff4d94;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 77, 148, 0.3);
+            transition: all 0.3s;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(255, 77, 148, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            
+            <!-- Mặt trước thiệp -->
+            <div class="card-front">
+                <div class="heart">❤️</div>
+                <div class="title">Thiệp Tình Yêu</div>
+                <p style="font-size: 24px; margin: 10px 0;">Dành cho Chị Diệp</p>
+                <button class="open-btn" onclick="openCard()">Mở Thiệp</button>
+                <div class="ribbon">For You</div>
+            </div>
+
+            <!-- Bên trong thiệp -->
+            <div class="card-inside">
+                <div class="message">
+                    Chúc chị Diệp<br>
+                    <strong>bình tĩnh, tự tin,</strong><br>
+                    thuyết trình thật hay,<br>
+                    hội đồng yêu thương,<br>
+                    mở đường lên tiến sĩ!<br><br>
+                    Em Giang sẽ noi gương<br>
+                    và phấn đấu hết mình ❤️
+                </div>
+                <div class="footer">Love you</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('open');
+        }
+
+        // Nhấn đúp để đóng lại
+        document.getElementById('cardContainer').addEventListener('dblclick', () => {
+            const card = document.getElementById('card');
+            card.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
